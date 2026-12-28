@@ -161,12 +161,12 @@ async function loadFestivalSchedulesUncached(): Promise<ScheduleItem[]> {
           dayLabel: "Cultural Day",
           track,
           title: "Cultural Showcase — Singing, Dancing & Stage Arts",
-          categoryLabel: "College Exclusive · No Reg.",
+          categoryLabel: "Conducted by College · Daytime",
           startTime: row.start_time ? String(row.start_time) : null,
           endTime: row.end_time ? String(row.end_time) : null,
           venue: row.venue ? String(row.venue) : null,
           notes:
-            "Singing, dancing, music, and stage performances presented exclusively by our college. No registration for insiders or outsiders — just enjoy the showcase! Timings updated soon.",
+            "Singing, dancing, music, and stage performances conducted by our college during the daytime. Timings updated soon.",
           isConfirmed: Boolean(row.is_confirmed),
         };
       }

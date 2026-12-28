@@ -41,7 +41,7 @@ export const CATEGORIES: CategoryRecord[] = [
     name: "Cultural",
     shortLabel: "CULTURAL",
     description:
-      "College-exclusive stage showcase featuring Singing, Dancing, Music & campus celebrations. No registration required (not open to outsiders).",
+      "Daytime cultural showcase conducted by our college featuring Singing, Dancing, Music & Celebrity Guest highlights.",
     accentColor: "#FF5B25",
     image: "/images/cat-cultural.jpg",
     eventCount: 0,
@@ -1397,11 +1397,11 @@ export const INITIAL_SCHEDULES: ScheduleItem[] = [
     dayLabel: "Cultural Day",
     track: "main",
     title: "Cultural Showcase — Singing, Dancing & Stage Arts",
-    categoryLabel: "College Exclusive · No Reg.",
+    categoryLabel: "Conducted by College · Daytime",
     startTime: null,
     endTime: null,
     venue: null,
-    notes: "Singing, dancing, music, and stage performances presented exclusively by our college. No registration for insiders or outsiders — just enjoy the showcase! Timings updated soon.",
+    notes: "Singing, dancing, music, and stage performances conducted by our college during the daytime. Timings updated soon.",
     isConfirmed: true,
   },
   {

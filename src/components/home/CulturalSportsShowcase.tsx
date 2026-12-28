@@ -96,11 +96,30 @@ export function CulturalSportsShowcase() {
                 <li>Singing</li>
                 <li>Dancing</li>
                 <li>Live Music</li>
-                <li>Stage Acts</li>
+                <li>Celebrity Guests</li>
               </ul>
-              <p className="mt-4 text-xs leading-relaxed text-ink-secondary">
-                Conducted exclusively by our college &mdash; not open to outsiders.{" "}
-                <strong className="text-white">No registration</strong> for insiders or outsiders; just come and enjoy the show!
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {[
+                  { src: "/images/culturals/singing-1.webp", alt: "Singing highlight" },
+                  { src: "/images/culturals/dance-1.webp", alt: "Dance performance" },
+                  { src: "/images/culturals/celebrity-1.webp", alt: "Celebrity guest highlight" },
+                ].map((thumb) => (
+                  <div
+                    key={thumb.src}
+                    className="relative h-14 overflow-hidden rounded-lg border border-white/15 bg-[#14071c]"
+                  >
+                    <Image
+                      src={thumb.src}
+                      alt={thumb.alt}
+                      fill
+                      sizes="110px"
+                      className="object-cover object-[50%_20%]"
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+                Conducted by our college during the daytime &mdash; Singing, Dancing &amp; special Celebrity Guest highlights.
               </p>
               <div className="mt-5">
                 <Button asChild size="sm" variant="secondary">

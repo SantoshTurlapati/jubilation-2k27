@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
   const categoryObj = eventRow.categories as unknown as { slug: string } | null;
   if (categoryObj?.slug === "cultural") {
     return NextResponse.json(
-      { error: "Cultural events are a college-only showcase and do not accept registrations." },
+      { error: "Cultural events are conducted exclusively by our college." },
       { status: 403 }
     );
   }

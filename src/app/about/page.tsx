@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Award, CheckCircle2, FileText, MapPin, Phone } from "lucide-react";
+import { CampusGallery } from "@/components/about/CampusGallery";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -37,8 +38,11 @@ export default function AboutPage() {
           </p>
         </div>
 
+        {/* Four Campus Photos — First Section on About Page */}
+        <CampusGallery />
+
         {/* NEC & NIPS Side by Side */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {/* NEC Card */}
           <div className="flex flex-col justify-between rounded-[22px] border border-white/10 bg-[#1e0b2a]/80 p-8">
             <div>

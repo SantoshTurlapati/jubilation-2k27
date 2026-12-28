@@ -37,7 +37,7 @@ export default async function SchedulePage() {
           <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
             <strong>All Technical Events</strong> are happening on{" "}
             <strong className="text-brand-gold">7 January 2027</strong>. Sports run{" "}
-            <strong>{SITE_CONFIG.dates.sportsDisplay}</strong>, and Cultural evenings span{" "}
+            <strong>{SITE_CONFIG.dates.sportsDisplay}</strong>, and daytime Cultural showcases span{" "}
             <strong>{SITE_CONFIG.dates.culturalDisplay}</strong>.
           </p>
         </div>
@@ -46,8 +46,8 @@ export default async function SchedulePage() {
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
           <p>
             Exact venues, hall numbers, and hourly reporting times will be updated soon. Technical events feature{" "}
-            <strong>surprise prizes revealed at the venue</strong>. Cultural performances (Singing, Dancing &amp; Stage Acts) are a{" "}
-            <strong>college-only showcase with no registration</strong> (for insiders or outsiders). Jan 9 concludes with a special surprise and final wrap-up.
+            <strong>surprise prizes revealed at the venue</strong>. Cultural performances (Singing, Dancing &amp; Stage Acts) are{" "}
+            <strong>conducted by our college during the daytime</strong>. Jan 9 concludes with a special surprise and final wrap-up.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default async function SchedulePage() {
                     ) : item.scheduleDate === "2027-01-08" ? (
                       <div className="flex items-center gap-2 text-[#ff9370]">
                         <Sparkles className="h-3.5 w-3.5" />
-                        <span>College-only showcase &middot; No registration</span>
+                        <span>Conducted by college &middot; Daytime</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 text-brand-gold">
