@@ -1,18 +1,11 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Clock, MapPin, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { ScheduleItem } from "@/types/festival";
 import { cn } from "@/lib/utils/cn";
-
-const tracks = [
-  { key: "all", label: "All Tracks" },
-  { key: "main", label: "Main Fest (7–9 Jan)" },
-  { key: "sports", label: "Sports (6–7 Jan)" },
-] as const;
 
 const marqueeDates = [
   "06 JAN 2027 · INTER-COLLEGIATE SPORTS DAY 1",
@@ -46,13 +39,6 @@ export function ScheduleMarqueeBanner() {
 }
 
 export function ScheduleTimeline({ items }: { items: ScheduleItem[] }) {
-  const [track, setTrack] = React.useState<(typeof tracks)[number]["key"]>("all");
-
-  const filtered = React.useMemo(
-    () => (track === "all" ? items : items.filter((item) => item.track === track)),
-    [items, track]
-  );
-
   return (
     <section className="relative overflow-hidden border-t border-white/10 bg-[#14071c] py-24 lg:py-32">
       {/* Passing & traveling schedule date ribbon */}
@@ -76,23 +62,6 @@ export function ScheduleTimeline({ items }: { items: ScheduleItem[] }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {tracks.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setTrack(t.key)}
-                className={cn(
-                  "rounded-full border px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-all",
-                  track === t.key
-                    ? "border-brand-orange bg-brand-orange text-white"
-                    : "border-white/15 bg-white/[0.03] text-ink-secondary hover:border-white/35 hover:text-white"
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Horizontal track with traveling energy comet on desktop */}
@@ -105,7 +74,7 @@ export function ScheduleTimeline({ items }: { items: ScheduleItem[] }) {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-5">
-            {filtered.map((item, idx) => (
+            {items.map((item, idx) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, x: -18 }}
