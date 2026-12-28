@@ -1,31 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FestivalCursor } from "@/components/ui/FestivalCursor";
 import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
+const fontVariables = {
+  "--font-space-grotesk": '"Space Grotesk", system-ui',
+  "--font-outfit": '"Outfit", system-ui',
+  "--font-inter": '"Inter", system-ui',
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -91,8 +75,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${outfit.variable} ${inter.variable} dark`}
+      className="dark"
+      style={fontVariables}
     >
+      <head>
+        {/* Browser-loaded fonts with system fallbacks avoid build-time network dependence. */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+      </head>
       <body className="min-h-screen bg-bg-primary font-sans text-ink-primary antialiased">
         <a
           href="#main-content"
