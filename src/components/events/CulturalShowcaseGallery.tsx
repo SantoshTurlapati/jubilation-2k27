@@ -347,7 +347,8 @@ export function CulturalShowcaseGallery() {
                   className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/18 to-transparent"
+                  className="pointer-events-none absolute inset-0"
+                  style={{ background: "linear-gradient(to top, rgba(15, 5, 22, 0.86) 0%, rgba(15, 5, 22, 0.18) 30%, transparent 65%)" }}
                   aria-hidden="true"
                 />
                 <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-brand-gold/60 bg-[#17091F]/75 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-brand-gold backdrop-blur-md">
