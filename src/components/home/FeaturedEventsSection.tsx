@@ -1,30 +1,13 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EventCard } from "@/components/events/EventCard";
 import { Button } from "@/components/ui/button";
 import type { FestivalEvent } from "@/types/festival";
-import { cn } from "@/lib/utils/cn";
-
-const filterTabs = [
-  { key: "featured", label: "Featured" },
-  { key: "technical", label: "Technical" },
-  { key: "management", label: "MBA" },
-  { key: "pharmacy", label: "NIPS" },
-  { key: "sports", label: "Sports" },
-] as const;
 
 export function FeaturedEventsSection({ events }: { events: FestivalEvent[] }) {
-  const [active, setActive] = React.useState<(typeof filterTabs)[number]["key"]>("featured");
-
-  const visibleEvents = React.useMemo(() => {
-    if (active === "featured") {
-      return events.filter((e) => e.isFeatured).slice(0, 6);
-    }
-    return events.filter((e) => e.categorySlug === active).slice(0, 6);
-  }, [active, events]);
+  const visibleEvents = events.filter((e) => e.isFeatured).slice(0, 6);
 
   return (
     <section className="relative border-t border-white/10 bg-bg-primary py-24 lg:py-32">
@@ -40,29 +23,6 @@ export function FeaturedEventsSection({ events }: { events: FestivalEvent[] }) {
             </h2>
           </div>
 
-          <div
-            className="flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Filter featured competitions"
-          >
-            {filterTabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={active === tab.key}
-                onClick={() => setActive(tab.key)}
-                className={cn(
-                  "rounded-full border px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-all",
-                  active === tab.key
-                    ? "border-brand-gold bg-brand-gold text-[#17091F]"
-                    : "border-white/15 bg-white/[0.03] text-ink-secondary hover:border-white/35 hover:text-white"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
