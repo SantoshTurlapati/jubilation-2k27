@@ -32,6 +32,12 @@ export function EventsDirectoryClient({
   const [division, setDivision] = React.useState(initialDiv);
   const [sortBy, setSortBy] = React.useState<"default" | "title" | "department">("default");
 
+  React.useEffect(() => {
+    setCategory(searchParams.get("category") ?? "all");
+    setDepartment(searchParams.get("department") ?? "all");
+    setDivision(searchParams.get("division") ?? "all");
+  }, [searchParams]);
+
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = events.filter((event) => {

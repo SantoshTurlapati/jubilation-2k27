@@ -184,37 +184,39 @@ export function CulturalShowcaseGallery() {
               key={photo.src}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0.92, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -4 }}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-white/10 bg-[#1e0b2a] text-left transition-colors hover:border-brand-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="group block w-full overflow-hidden rounded-[20px] border border-white/10 bg-[#1e0b2a] p-0 text-left transition-colors hover:border-brand-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
-              <Image
-                src={photo.src}
-                alt={photo.label}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/20 to-transparent"
-                aria-hidden="true"
-              />
-              <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-brand-gold/40 bg-[#17091F]/70 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-brand-gold backdrop-blur-md">
-                Singing
-              </span>
-              <span className="pointer-events-none absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-              <div className="pointer-events-none absolute inset-x-4 bottom-3.5">
-                <h4 className="font-heading text-base font-bold text-white">
-                  {photo.label}
-                </h4>
-                <p className="mt-0.5 text-xs text-ink-secondary/95">
-                  {photo.caption}
-                </p>
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#14071c]">
+                <Image
+                  src={photo.src}
+                  alt={photo.label}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-brand-gold/40 bg-[#17091F]/70 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-brand-gold backdrop-blur-md">
+                  Singing
+                </span>
+                <span className="pointer-events-none absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+                <div className="pointer-events-none absolute inset-x-4 bottom-3.5">
+                  <h4 className="font-heading text-base font-bold text-white">
+                    {photo.label}
+                  </h4>
+                  <p className="mt-0.5 text-xs text-ink-secondary/95">
+                    {photo.caption}
+                  </p>
+                </div>
               </div>
             </motion.button>
           ))}
@@ -249,37 +251,39 @@ export function CulturalShowcaseGallery() {
               key={photo.src}
               type="button"
               onClick={() => setActiveIndex(offsetDance + idx)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0.92, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -4 }}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-white/10 bg-[#1e0b2a] text-left transition-colors hover:border-brand-orange/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              className="group block w-full overflow-hidden rounded-[20px] border border-white/10 bg-[#1e0b2a] p-0 text-left transition-colors hover:border-brand-orange/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             >
-              <Image
-                src={photo.src}
-                alt={photo.label}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/20 to-transparent"
-                aria-hidden="true"
-              />
-              <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-brand-orange/45 bg-[#17091F]/70 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff9370] backdrop-blur-md">
-                Dance
-              </span>
-              <span className="pointer-events-none absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-              <div className="pointer-events-none absolute inset-x-4 bottom-3.5">
-                <h4 className="font-heading text-base font-bold text-white">
-                  {photo.label}
-                </h4>
-                <p className="mt-0.5 text-xs text-ink-secondary/95">
-                  {photo.caption}
-                </p>
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#14071c]">
+                <Image
+                  src={photo.src}
+                  alt={photo.label}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-brand-orange/45 bg-[#17091F]/70 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff9370] backdrop-blur-md">
+                  Dance
+                </span>
+                <span className="pointer-events-none absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+                <div className="pointer-events-none absolute inset-x-4 bottom-3.5">
+                  <h4 className="font-heading text-base font-bold text-white">
+                    {photo.label}
+                  </h4>
+                  <p className="mt-0.5 text-xs text-ink-secondary/95">
+                    {photo.caption}
+                  </p>
+                </div>
               </div>
             </motion.button>
           ))}
@@ -326,38 +330,41 @@ export function CulturalShowcaseGallery() {
               key={photo.src}
               type="button"
               onClick={() => setActiveIndex(offsetCelebrity + idx)}
-              initial={{ opacity: 0, y: 22, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0.94, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -5 }}
-              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-brand-gold/35 bg-[#14071c] text-left shadow-[0_20px_50px_-22px_rgba(0,0,0,0.9)] transition-all hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="group block w-full overflow-hidden rounded-[22px] border border-brand-gold/35 bg-[#14071c] p-0 text-left shadow-[0_20px_50px_-22px_rgba(0,0,0,0.9)] transition-all hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
-              <Image
-                src={photo.src}
-                alt={photo.label}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/18 to-transparent"
-                aria-hidden="true"
-              />
-              <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-brand-gold/60 bg-[#17091F]/75 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-brand-gold backdrop-blur-md">
-                <Star className="h-3 w-3 fill-brand-gold" />
-                Celebrity
-              </span>
-              <span className="pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-              <div className="pointer-events-none absolute inset-x-5 bottom-4">
-                <h4 className="font-heading text-xl font-bold text-white">
-                  {photo.label}
-                </h4>
-                <p className="mt-1 text-xs text-ink-secondary/95">
-                  {photo.caption}
-                </p>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14071c]">
+                <Image
+                  src={photo.src}
+                  alt={photo.label}
+                  fill
+                  loading="eager"
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={`${photo.position ?? "object-top"} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/92 via-[#17091F]/18 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-brand-gold/60 bg-[#17091F]/75 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-brand-gold backdrop-blur-md">
+                  <Star className="h-3 w-3 fill-brand-gold" />
+                  Celebrity
+                </span>
+                <span className="pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#17091F]/65 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+                <div className="pointer-events-none absolute inset-x-5 bottom-4">
+                  <h4 className="font-heading text-xl font-bold text-white">
+                    {photo.label}
+                  </h4>
+                  <p className="mt-1 text-xs text-ink-secondary/95">
+                    {photo.caption}
+                  </p>
+                </div>
               </div>
             </motion.button>
           ))}

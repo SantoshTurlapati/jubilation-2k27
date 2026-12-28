@@ -78,62 +78,64 @@ export function CampusGallery() {
             key={photo.src}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
+            initial={{ opacity: 0.92, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.72,
-              delay: idx * 0.1,
+              duration: 0.55,
+              delay: idx * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
             whileHover={{ y: -4 }}
-            className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-white/10 bg-[#1e0b2a] text-left shadow-[0_20px_50px_-24px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-brand-gold/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+            className="group block w-full overflow-hidden rounded-[22px] border border-white/10 bg-[#1e0b2a] p-0 text-left shadow-[0_20px_50px_-24px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-brand-gold/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
-            <motion.div
-              animate={{
-                scale: [1.01, 1.045, 1.01],
-              }}
-              transition={{
-                duration: 12 + idx * 1.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="relative h-full w-full"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.title}
-                fill
-                priority={idx < 2}
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className={`${photo.position} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14071c]">
+              <motion.div
+                animate={{
+                  scale: [1.01, 1.045, 1.01],
+                }}
+                transition={{
+                  duration: 12 + idx * 1.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  priority={idx < 2}
+                  loading="eager"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className={`${photo.position} object-cover transition-transform duration-700 ease-out group-hover:scale-105`}
+                />
+              </motion.div>
+
+              {/* Clean dark gradient vignette matching festival theme */}
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/90 via-[#17091F]/20 to-transparent transition-opacity duration-300 group-hover:from-[#17091F]/95"
+                aria-hidden="true"
               />
-            </motion.div>
 
-            {/* Clean dark gradient vignette matching festival theme */}
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17091F]/90 via-[#17091F]/20 to-transparent transition-opacity duration-300 group-hover:from-[#17091F]/95"
-              aria-hidden="true"
-            />
+              {/* Top index & expand hint */}
+              <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between">
+                <span className="rounded-full border border-white/20 bg-[#17091F]/65 px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.18em] text-brand-gold backdrop-blur-md">
+                  0{idx + 1}
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white/90 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </div>
 
-            {/* Top index & expand hint */}
-            <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between">
-              <span className="rounded-full border border-white/20 bg-[#17091F]/65 px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.18em] text-brand-gold backdrop-blur-md">
-                0{idx + 1}
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#17091F]/65 text-white/90 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-            </div>
-
-            {/* Bottom caption */}
-            <div className="pointer-events-none absolute inset-x-5 bottom-4">
-              <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
-                {photo.title}
-              </h3>
-              <p className="mt-0.5 text-xs text-ink-secondary/95">
-                {photo.subtitle}
-              </p>
+              {/* Bottom caption */}
+              <div className="pointer-events-none absolute inset-x-5 bottom-4">
+                <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
+                  {photo.title}
+                </h3>
+                <p className="mt-0.5 text-xs text-ink-secondary/95">
+                  {photo.subtitle}
+                </p>
+              </div>
             </div>
           </motion.button>
         ))}
